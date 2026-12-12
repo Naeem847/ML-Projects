@@ -52,3 +52,16 @@ print(image.rotate(270))
 image1=image.copy()
 image.paste(image1(100,100))
 print(image.save("C:\Users\Admin\Pictures\new-naeempassportpic123.png"))
+import cv2
+import numpy as np
+img=cv2.imread("C:\\Users\\Admin\\Pictures\\my_pic\\img.png")
+
+# Reduce image size
+img = cv2.resize(img, (400, 400))
+
+while True:
+    cv2.imshow("image",img)
+    if cv2.waitKey(1) & 0xFF==ord("q"):
+        break
+
+cv2.destroyAllWindows()    
