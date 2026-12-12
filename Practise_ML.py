@@ -681,3 +681,5 @@ print(plt.title(
     fontweight='bold'
 ))
 print(plt.show())
+color=cv2.cvtColor(img,cv2.COLOR_BGR2RGB)
+plt.imshow(color)
