@@ -65,3 +65,55 @@ while True:
         break
 
 cv2.destroyAllWindows()    
+
+how to read videos capture
+import cv2
+
+cap=cv2.VideoCapture("E:\\ML-Projects\\Computer-Vision\\VID-20250401-WA0011.mp4")
+
+while True:
+
+    ret,frame=cap.read()
+    cv2.imshow("video",frame)
+    if cv2.waitKey(1) & 0xFF==ord("q"):
+        break
+
+cap.release()
+cv2.destroyAllWindows()
+
+videos basics in computer vision
+import cv2
+cap=cv2.VideoCapture(0)
+
+ret,frame=cap.read()
+gray=cv2.cvtColor(frame,cv2.COLOR_BGR2GRAY)
+while True:
+    ret,frame=cap.read()
+    if not ret:
+        break
+    cv2.imshow("video",frame)
+    if cv2.waitKey(1) & 0xFF==ord("q"):
+        break
+
+cap.release()
+cv2.destroyAllWindows()
+
+# saving the videos
+
+import cv2
+cap=cv2.VideoCapture(0)
+
+# define the codec and create VideoWriter object
+
+ret,frame=cap.read()
+gray=cv2.cvtColor(frame,cv2.COLOR_BGR2GRAY)
+while True:
+    ret,frame=cap.read()
+    if not ret:
+        break
+    cv2.imshow("video",frame)
+    if cv2.waitKey(1) & 0xFF==ord("q"):
+        break
+
+cap.release()
+cv2.destroyAllWindows()

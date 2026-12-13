@@ -27,3 +27,16 @@ vertices=np.array([[100,300],[200,200],[400,300],[200,400]],np.int32)
 pts=vertices.reshape(-1,1,2)
 cv2.polylines(blank_image,[pts],isClosed=True,color=(255,0,0),thickness=4)
 plt.imshow(blank_image)
+# slicing and indexing in computer vision is 
+# used to extract a region of interest (ROI) from an image.
+# The ROI can be extracted by specifying the starting and ending
+# points of the region in the form of a tuple. The first element
+# of the tuple is the starting point and the second element is the ending point. The ROI can be extracted by using the slicing operator on the image array.
+import numpy as np
+matrix=np.arange(0,100)
+reshaped_array=np.reshape(matrix,(10,10))
+print(reshaped_array)
+plt.imshow(reshaped_array,cmap="gray")
+# slicing and indexing in computer vision is used to extract a region of interest (ROI) from an image. The ROI can be extracted by specifying the starting and ending points of the region in the form of a tuple. The first element of the tuple is the starting point and the second element is the ending point. The ROI can be extracted by using the slicing operator on the image array.
+import numpy as np
+matrix=np.arange(0,100)
