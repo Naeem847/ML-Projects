@@ -66,7 +66,7 @@ while True:
 
 cv2.destroyAllWindows()    
 
-how to read videos capture
+# how to read videos capture
 import cv2
 
 cap=cv2.VideoCapture("E:\\ML-Projects\\Computer-Vision\\VID-20250401-WA0011.mp4")
@@ -81,7 +81,7 @@ while True:
 cap.release()
 cv2.destroyAllWindows()
 
-videos basics in computer vision
+# videos basics in computer vision
 import cv2
 cap=cv2.VideoCapture(0)
 
@@ -105,15 +105,61 @@ cap=cv2.VideoCapture(0)
 
 # define the codec and create VideoWriter object
 
-ret,frame=cap.read()
-gray=cv2.cvtColor(frame,cv2.COLOR_BGR2GRAY)
+# ret,frame=cap.read()
+# gray=cv2.cvtColor(frame,cv2.COLOR_BGR2GRAY)
+
+writer=cv2.VideoWriter("E:\\ML-Projects\\Computer-Vision\\output_me1.avi",cv2.VideoWriter_fourcc(*"XVID"),30,(600,480),True)
+
 while True:
+
     ret,frame=cap.read()
-    if not ret:
-        break
+    # gray=cv2.cvtColor(frame,cv2.COLOR_BGR2GRAY)  
+    # if not ret:
+    #     break
     cv2.imshow("video",frame)
-    if cv2.waitKey(1) & 0xFF==ord("q"):
+    writer.write(frame)
+    if cv2.waitKey(1) & 0xFF==ord("r"):
         break
 
 cap.release()
+writer.release()
+cv2.destroyAllWindows()
+
+# from matplotlib.cm import gray
+import numpy as np
+import cv2 
+
+
+cap = cv2.VideoCapture(0)
+
+# Define codec
+fourcc = cv2.VideoWriter_fourcc(*"XVID")
+
+# Create VideoWriter object
+writer = cv2.VideoWriter(
+    "E:\\ML-Projects\\Computer-Vision\\output_me1.avi",
+    fourcc,
+    30,
+    (600, 480),
+    True
+)
+
+while True:
+
+    ret, frame = cap.read()
+
+    if not ret:
+        break
+
+    frame = cv2.resize(frame, (600, 480))
+
+    cv2.imshow("Video", frame)
+
+    writer.write(frame)
+
+    if cv2.waitKey(1) & 0xFF == ord("r"):
+        break
+
+cap.release()
+writer.release()
 cv2.destroyAllWindows()
