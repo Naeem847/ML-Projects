@@ -105,10 +105,8 @@ cap=cv2.VideoCapture(0)
 
 # define the codec and create VideoWriter object
 
-# ret,frame=cap.read()
-# gray=cv2.cvtColor(frame,cv2.COLOR_BGR2GRAY)
 
-writer=cv2.VideoWriter("E:\\ML-Projects\\Computer-Vision\\output_me1.avi",cv2.VideoWriter_fourcc(*"XVID"),30,(600,480),True)
+writer=cv2.VideoWriter("output_me1.avi",cv2.VideoWriter_fourcc(*"XVID"),20,(640,480))
 
 while True:
 
@@ -118,7 +116,7 @@ while True:
     #     break
     cv2.imshow("video",frame)
     writer.write(frame)
-    if cv2.waitKey(1) & 0xFF==ord("r"):
+    if cv2.waitKey(1) & 0xFF==ord("q"):
         break
 
 cap.release()
@@ -162,4 +160,94 @@ while True:
 
 cap.release()
 writer.release()
+cv2.destroyAllWindows()
+
+
+
+import cv2
+
+cap = cv2.VideoCapture(0)
+
+# Define codec and create VideoWriter
+fourcc = cv2.VideoWriter_fourcc(*"XVID")
+
+writer = cv2.VideoWriter(
+    "output_me1.avi",
+    fourcc,
+    20,
+    (640, 480)
+)
+
+while True:
+
+    ret, frame = cap.read()
+
+    # Check whether frame is captured
+    if not ret:
+        break
+
+    # Resize frame
+    frame = cv2.resize(frame, (640, 480))
+
+    cv2.imshow("video", frame)
+
+    # Write frame into output video
+    writer.write(frame)
+
+    if cv2.waitKey(1) & 0xFF == ord("q"):
+        break
+
+cap.release()
+writer.release()
+cv2.destroyAllWindows()
+
+
+# practise images in Computer Vision
+
+import cv2
+
+cap = cv2.VideoCapture(0)
+
+# Define codec and create VideoWriter
+fourcc = cv2.VideoWriter_fourcc(*"XVID")
+
+width = int(cap.get(cv2.CAP_PROP_FRAME_WIDTH))
+height = int(cap.get(cv2.CAP_PROP_FRAME_HEIGHT))
+
+
+# top right corner coordinates
+
+x=width//2
+y=height//2
+
+w=width//4
+h=height//4
+# writer = cv2.VideoWriter(
+#     "output_me1.avi",
+#     fourcc,
+#     20,
+#     (640, 480)
+# )
+
+while True:
+
+    ret, frame = cap.read()
+
+    # # Check whether frame is captured
+    # if not ret:
+    #     break
+    cv2.rectangle(frame,(300,200),(400,300),(0,0,255),2)
+    # # Resize frame
+    # frame = cv2.resize(frame, (640, 480))
+
+    cv2.imshow("video", frame)
+
+    # Write frame into output video
+    # writer.write(frame)
+
+    if cv2.waitKey(1) & 0xFF == ord("q"):
+        break
+
+cap.release()
+# writer.release()
 cv2.destroyAllWindows()
